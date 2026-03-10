@@ -1,0 +1,30 @@
+{
+  "mcpName": "io.github.markswendsen-code/cvs",
+  "name": "@striderlabs/mcp-cvs",
+  "version": "0.1.0",
+  "description": "MCP server connector for CVS Pharmacy — search products, manage prescriptions, cart, and checkout via browser automation",
+  "transport": "stdio",
+  "command": "npx",
+  "args": ["@striderlabs/mcp-cvs"],
+  "tools": [
+    "status",
+    "login",
+    "logout",
+    "search",
+    "get_product",
+    "check_prescription_status",
+    "refill_prescription",
+    "add_to_cart",
+    "view_cart",
+    "remove_from_cart",
+    "set_store",
+    "check_store_availability",
+    "checkout"
+  ],
+  "repository": "https://github.com/markswendsen-code/mcp-cvs",
+  "npm": "https://www.npmjs.com/package/@striderlabs/mcp-cvs",
+  "author": "Strider Labs <hello@striderlabs.ai>",
+  "homepage": "https://striderlabs.ai",
+  "license": "MIT",
+  "keywords": ["mcp", "cvs", "pharmacy", "prescriptions", "healthcare", "ai-agent"]
+}
