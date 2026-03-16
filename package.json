@@ -1,7 +1,7 @@
 {
   "name": "@striderlabs/mcp-cvs",
   "version": "0.1.0",
-  "description": "MCP server connector for CVS Pharmacy — search products, manage prescriptions, cart, and checkout via browser automation",
+  "description": "MCP server connector for CVS Pharmacy \u2014 search products, manage prescriptions, cart, and checkout via browser automation",
   "main": "dist/index.js",
   "bin": {
     "mcp-cvs": "dist/index.js"
@@ -33,7 +33,7 @@
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.27.1",
-    "playwright": "^1.52.0",
+    "patchright": "^1.58.2",
     "playwright-extra": "^4.3.6",
     "puppeteer-extra-plugin-stealth": "^2.11.2"
   },
@@ -46,5 +46,6 @@
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "mcpName": "io.github.markswendsen-code/cvs"
 }
