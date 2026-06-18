@@ -90,13 +90,17 @@ server.setRequestHandler(types_js_1.ListToolsRequestSchema, async () => ({
         },
         {
             name: "refill_prescription",
-            description: "Request a prescription refill at CVS pharmacy",
+            description: "Request a prescription refill at CVS pharmacy (irreversible commitment). Requires confirm=true to submit; otherwise returns a preview without submitting.",
             inputSchema: {
                 type: "object",
                 properties: {
                     rx_number: {
                         type: "string",
                         description: "Prescription (Rx) number to refill",
+                    },
+                    confirm: {
+                        type: "boolean",
+                        description: "Must be true to actually submit the refill. Defaults to false (preview only).",
                     },
                 },
                 required: ["rx_number"],
@@ -192,7 +196,7 @@ server.setRequestHandler(types_js_1.CallToolRequestSchema, async (request) => {
             case "check_prescription_status":
                 return await handleCheckPrescriptionStatus(a.rx_number);
             case "refill_prescription":
-                return await handleRefillPrescription(a.rx_number);
+                return await handleRefillPrescription(a.rx_number, a.confirm === true);
             case "add_to_cart":
                 return await handleAddToCart(a.url, a.product_id, a.quantity ?? 1);
             case "view_cart":
@@ -515,9 +519,15 @@ async function handleCheckPrescriptionStatus(rxNumber) {
         return ok(lines.join("\n"));
     });
 }
-async function handleRefillPrescription(rxNumber) {
+async function handleRefillPrescription(rxNumber, confirm = false) {
     if (!rxNumber) {
         return err("rx_number is required");
+    }
+    // CONFIRM GATE: submitting a refill is an irreversible commitment. Short-circuit
+    // BEFORE any browser/network when not confirmed.
+    if (confirm !== true) {
+        return ok(`PREVIEW ONLY — no refill was submitted for Rx #${rxNumber}.\n` +
+            "Submitting a refill is an irreversible action. Re-call refill_prescription with confirm=true to actually submit it.");
     }
     if (!(0, session_js_1.isLoggedIn)()) {
         return err("Not logged in. Use the `login` tool first.");
@@ -577,14 +587,14 @@ async function handleRefillPrescription(rxNumber) {
         catch {
             // No confirmation modal
         }
-        // Check for success message
+        // VERIFY-OR-FAIL-LOUD: only report success if CVS shows a real confirmation.
         const successEl = await page.$('[class*="success"], [class*="confirmation"], [data-test*="success"], .alert-success');
-        const successText = successEl ? await successEl.textContent() : null;
-        if (successText) {
-            return ok(`Refill requested for Rx #${rxNumber}.\n\n${successText.trim()}`);
+        const successText = successEl ? (await successEl.textContent())?.trim() : null;
+        if (successText && successText.length > 0) {
+            return ok(`Refill requested for Rx #${rxNumber}.\n\n${successText}`);
         }
-        return ok(`Refill request submitted for Rx #${rxNumber}.\n` +
-            `Please check 'check_prescription_status' to confirm the refill is being processed.`);
+        return err(`Could not confirm the refill for Rx #${rxNumber} was submitted. It may NOT have completed. ` +
+            "Verify on the official CVS site/app (cvs.com pharmacy) or via check_prescription_status before assuming success.");
     });
 }
 async function handleAddToCart(url, productId, quantity = 1) {

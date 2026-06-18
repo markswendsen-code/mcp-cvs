@@ -6,7 +6,7 @@ exports.saveSessionCookies = saveSessionCookies;
 exports.closeBrowser = closeBrowser;
 exports.withPage = withPage;
 exports.navigateToCVS = navigateToCVS;
-const playwright_1 = require("playwright");
+const patchright_1 = require("patchright");
 const session_js_1 = require("./session.js");
 // Stealth script to patch common bot-detection vectors
 const STEALTH_INIT_SCRIPT = `
@@ -51,7 +51,7 @@ let contextInstance = null;
 async function getBrowserContext(headless = true) {
     if (contextInstance)
         return contextInstance;
-    browserInstance = await playwright_1.chromium.launch({
+    browserInstance = await patchright_1.chromium.launch({
         headless,
         args: [
             "--no-sandbox",

@@ -1,4 +1,4 @@
-import { chromium, Browser, BrowserContext, Page } from "playwright";
+import { chromium, Browser, BrowserContext, Page } from "patchright";
 import { loadCookies, saveCookies } from "./session.js";
 
 // Stealth script to patch common bot-detection vectors

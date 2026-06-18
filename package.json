@@ -1,7 +1,7 @@
 {
   "name": "@striderlabs/mcp-cvs",
-  "version": "0.1.0",
-  "description": "MCP server connector for CVS Pharmacy \u2014 search products, manage prescriptions, cart, and checkout via browser automation",
+  "version": "0.1.1",
+  "description": "MCP server connector for CVS Pharmacy — search products, manage prescriptions, cart, and checkout via browser automation",
   "main": "dist/index.js",
   "bin": {
     "mcp-cvs": "dist/index.js"
